@@ -1,0 +1,38 @@
+{
+  "model": "ad-prompt-studio:qlora-v1",
+  "data": {
+    "brief": "A visual poetry luxury ad for a rose gold ring with a round center diamond, six prongs, small diamonds on both shoulders and geometric cutouts inside the band. Product only. Slow rotation. In English.",
+    "format": "Reel (9:16)",
+    "duration": 15
+  },
+  "concepts": [
+    {
+      "title": "Diamonds settle under the light",
+      "setting": "A sunlit marble table with geometric cutouts visible through the ring band. Close focus on the rose gold band and stones.",
+      "opening": "The viewer first sees the ring resting on a clean surface, its geometric cutouts partially visible against the white stone.",
+      "visualEvent": "As the camera slowly rotates toward the front of the ring, the six prongs hold their center diamond steady while small diamonds on both shoulders shift slightly under the light without opening or changing shape.",
+      "camera": "A slow circular movement that starts close to the band and follows its geometry without cutting into the ring's interior. This reveals all details at once without closing or opening the product.",
+      "ending": "The final frame shows the ring sitting still on a clean surface, with the cutouts visible against a quiet background.",
+      "productReason": "This keeps the visual poetry of the product in focus while showing how the geometric cutouts interact with light without altering the product's closure or state."
+    },
+    {
+      "title": "Geometric detail in profile",
+      "setting": "A neutral white backdrop that matches the ring's color and texture. The camera stays fixed on the product during its slow rotation.",
+      "opening": "The viewer first sees the ring sitting in profile against the clean surface, with its geometric cutouts visible through the band.",
+      "visualEvent": "The camera focuses on a specific section of the ring's band and slowly shifts to reveal how the geometric cut: The cutout appears distinct without changing its shape or position.",
+      "camera": "A slow movement that stays close enough to see the details but doesn't change the ring's orientation during the reveal.",
+      "ending": "The final frame shows the ring in profile, with the cutouts visible against a clean surface.",
+      "productReason": "This reveals the geometric cutout without altering the product's state or closure."
+    },
+    {
+      "title": "Slow rotation for clarity",
+      "setting": "A quiet marble table that matches the ring's color and texture. The camera stays fixed on the product during its slow rotation.",
+      "opening": "The viewer first sees the ring resting steadily on a clean surface with its geometric cutouts visible through the band.",
+      "visualEvent": "As the ring rotates slowly, the small diamonds on both shoulders become visible against the white marble while the six prongs hold their center diamond steady.",
+      "camera": "A slow circular movement that stays close enough to follow the product without changing its orientation during the rotation.",
+      "ending": "The final frame shows the ring resting still on a clean surface, with all details clear and visible.",
+      "productReason": "This emphasizes the product's use in a quiet environment that preserves its original state without altering how it appears."
+    }
+  ],
+  "prompt": "Reel (9:16) | Product lock: A rose gold ring with a round center diamond, six prongs, small diamonds on both shoulders and geometric cutouts inside the band. No visible changes to the product's closure or state. Keep all visible product details consistent with the supplied description.\n\nShot 0s–4s\nThe viewer first sees the ring resting on a clean surface, its geometric cutouts partially visible against the white stone. A slow circular movement that starts close to the band and follows its geometry without cutting into the ring's interior reveals the visible product in place. The camera stays focused on the stones as it moves around the ring without opening or closing the product.\n\nShot 4s–8s\nAs the camera slowly rotates toward the front of the ring, the six prongs hold their center diamond steady while small diamonds on both shoulders shift slightly under the light without opening or changing shape. Keep visible product details consistent with the supplied description and maintain the slow circular movement that starts close to the band and follows its geometry.\n\nShot 8s–12s\nThe final frame shows the ring sitting still on a clean surface, with the cutouts visible against a quiet background. The camera stays focused on the visible product without altering the ring's closure or state.\n\nShot 12s–15s\nThis keeps the visual poetry of the product in focus while showing how the geometric cutouts interact with light without altering the product's closure or state.\n\nGrade and sound\nGrade: Natural highlights and clean shadows | Sound: Quiet, subtle ambient noise"
+}
