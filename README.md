@@ -1,19 +1,28 @@
-# Prompt Maker
+# V7 Ad Prompt Studio
 
-A local Windows project for turning product briefs into 15-second vertical commercials. It generates text prompts for video models. The V6 workflow combines a learned scene planner, a fine-tuned shot writer and Python rules for timing and continuity.
+V7 turns a short product description into a timed, 15-second vertical commercial treatment in JSON. It uses a local 4-bit Qwen3-4B base with a rank-64 LoRA adapter.
 
-## Explore examples
+**A fresh clone cannot generate prompts on its own.** The base weights, private adapters, training logs and installed Python libraries stay on the training PC. The Windows menu opens files that already exist locally.
 
-- [Rose gold ring in a desert canyon](ad-prompt-ai/training/v5/director-v6/cinema/712/prompt.txt)
-- [Rose gold ring in a flooded palace](ad-prompt-ai/training/v5/director-v6/cinema/816/prompt.txt)
-- [Perfume in an empty theater](ad-prompt-ai/training/v5/director-v6/cinema/503/prompt.txt)
+The Golden-100 dataset, its builder and the product photo and video are private. This repository contains the training and generation code, launcher and guide.
 
-## Running locally
+## Local workspace
 
-On the configured training PC, open **V6 Prompt Studio.cmd** and enter an English product description. Add “stationary” for a fixed product. The launcher also accepts the arguments `story` and `classic` for earlier workflows.
+Double-click Open V7.cmd to find the dataset, training log, model or product references.
 
-This repository is a source snapshot. A fresh clone requires a local Python environment with CUDA PyTorch, Transformers, PEFT, Accelerate, bitsandbytes and safetensors. Adjust the Python path in the launcher and the model paths in the training scripts and metrics files for your machine. The local Qwen3 4B base belongs in `ad-prompt-ai/training/hf-qwen3-4b`. The V6 launcher expects separate trained PEFT adapters for the story planner and cinema writer. Model weights, private examples, local dependencies, personal media and third-party datasets are excluded.
+- Product contains the original ring photo and reference video.
+- ad-prompt-ai/training/v7 contains the Golden-100 dataset, its source, training code, generation code and logs.
+- ad-prompt-ai/training contains shared train.py, deps and the local Qwen3 base. Keep these together.
+- D:\Ad-Prompt-Studio-V7\gold-01 contains the trained adapters and metrics. Epoch 2 had the lowest validation loss.
 
-## Training
+## Generate from a text brief in PowerShell
 
-The [V6 source directory](ad-prompt-ai/training/v5/director-v6) contains the training and inference code. The [cinema dataset](ad-prompt-ai/training/v5/director-v6/cinema.txt) has 12 original films with six shots each. The split uses 10 films for training, one for validation and one for testing. [Training metrics](ad-prompt-ai/training/v5/director-v6/cinema/metrics.json) measure token loss on this small split. Review the generated scenes for product accuracy and physical continuity before production.
+Run from this folder with a CUDA-enabled Python environment containing PyTorch, Transformers, PEFT, Accelerate and bitsandbytes. The generator reads the system message from `ad-prompt-ai/training/v7/Golden-100/train.jsonl`. Use `--run` to point to another local directory containing `metrics.json` and the selected epoch folder.
+
+```powershell
+$py = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe'
+if (-not (Test-Path -LiteralPath $py)) { $py = 'python' }
+& $py -B -X utf8 ad-prompt-ai/training/v7/generate_v7.py "Rose gold ring with a round diamond, six prongs and pave shoulders"
+```
+
+The generator reads a text description. It does not analyze the photo or render video.
