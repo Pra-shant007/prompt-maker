@@ -3,8 +3,12 @@
 !/.gitignore
 !/README.md
 !/Open V7.cmd
+!/Live V7.1.cmd
+!/ad-prompt-ai/training/v7/dashboard.ps1
 !/ad-prompt-ai/training/train.py
 !/ad-prompt-ai/training/v7/fit_v7.py
+!/ad-prompt-ai/training/v7/fit_v71.py
+!/ad-prompt-ai/training/v7/review_v71.py
 !/ad-prompt-ai/training/v7/generate_v7.py
 /ad-prompt-ai/training/deps/
 /ad-prompt-ai/training/hf-qwen3-4b/
