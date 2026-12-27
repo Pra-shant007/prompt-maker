@@ -16,7 +16,11 @@ def test():
   assert 'continuity' in validate(a,brief)
  with tempfile.TemporaryDirectory(dir=here) as tmp:
   tmp=Path(tmp)
-  clip=next((root/'Product').glob('WhatsApp*.mp4'))
+  clip=tmp/'sample.avi'
+  writer=cv.VideoWriter(str(clip),cv.VideoWriter_fourcc(*'MJPG'),12,(96,64))
+  try:
+   for i in range(36):writer.write(np.full((64,96,3),i*6,dtype=np.uint8))
+  finally:writer.release()
   m=sample(clip,tmp/'library')
   assert sample(clip,tmp/'library')==m and len(read(m)['timestamps'])==12
   save(m.parent/'analysis.json',dict(technique='Backlight the openwork',emotion='warmth'))

@@ -1,7 +1,6 @@
 import base64,hashlib,sys,os,time,json,html
 from models import here,reviewer,Path,data
 root=here.parent
-sys.path[:0]=[str(here/'vendor')]
 import cv2 as cv
 import numpy as np
 def save(p,obj):

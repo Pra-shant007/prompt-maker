@@ -3,22 +3,24 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 data=here
 import subprocess,socket,urllib.request,urllib.error,contextlib,secrets
+store=here.parent/'.nightfall'
+setup=None
 @contextlib.contextmanager
 def reviewer(independent=False,vision=False):
- lib=Path('D:/Ad-Prompt-Studio-Q9/Nightfall520/llama-b13665')
- model=next(Path('D:/Ad-Prompt-Studio-Models/blobs').glob('sha256-02d45dc1cf45*'))
- if independent:model=next(model.parent.glob('sha256-a9d0a3e1d8c9*'))
- assert model.stat().st_size==(2648593216 if independent else 5629109120)
+ cfg=setup or json.loads((store/'ready.json').read_text(encoding='utf8'))
+ lib=store/cfg['engine']
+ model=store/cfg['review' if independent else 'writer']
+ if not model.is_file():raise RuntimeError('Missing model. Run INSTALL.cmd again.')
  env=os.environ.copy()
- env['PATH']=str(here/'vendor/cuda')+';'+str(lib)+';'+env['PATH']
+ env['PATH']=str(lib)+';'+env['PATH']
  with socket.socket() as s:
   s.bind(('127.0.0.1',0))
   port=s.getsockname()[1]
  key=secrets.token_hex(24)
- cmd=[str(lib/'llama-server.exe'),'-m',str(model),'--host','127.0.0.1','--port',str(port),'--api-key',key,'-c','4096','-np','1','-ngl','99' if independent else '22','-ub','256','-t','8']
+ cmd=[str(lib/'llama-server.exe'),'-m',str(model),'--host','127.0.0.1','--port',str(port),'--api-key',key,'-c','4096','-np','1','-ngl',str(cfg['layers'][int(independent)]),'-ub','256','-t','8']
  if vision:
   assert independent
-  cmd+=['--mmproj',str(next(model.parent.glob('sha256-e56a899b1540*'))),'--no-mmproj-offload']
+  cmd+=['--mmproj',str(store/cfg['projector']),'--no-mmproj-offload']
  addr=f'http://127.0.0.1:{port}'
  client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
  def request(endpoint,obj=None):
@@ -27,7 +29,7 @@ def reviewer(independent=False,vision=False):
  with (here/'engine.log').open('a',encoding='utf8') as log:
   p=subprocess.Popen(cmd,cwd=lib,env=env,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)
   try:
-   for _ in range(160):
+   for _ in range(600):
     time.sleep(1)
     if p.poll()!=None:raise RuntimeError('Local server stopped, inspect engine.log')
     try:

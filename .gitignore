@@ -2,5 +2,7 @@
 !/.gitignore
 !/README.md
 !/START.cmd
+!/INSTALL.cmd
+!/Nightfall2/bootstrap.ps1
 !/Nightfall2/
 !/Nightfall2/*.py
