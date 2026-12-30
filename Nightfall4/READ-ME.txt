@@ -1,0 +1,57 @@
+NIGHTFALL 4.0   /   JEWELLERY STUDIO
+Windows x64   |   Local video prompt writer   |   Version 4.0.0
+
+FIRST RUN
+1. Extract the entire ZIP into a short writable local path outside cloud sync.
+   Keep the app folder beside the launchers. Do not run from inside the ZIP.
+2. Double-click INSTALL.cmd once. This authorizes the local runtime downloads.
+   Wait for Ready. If the connection drops, open INSTALL.cmd again.
+3. Double-click START.cmd. Select New prompt. Drop a single product photo
+   into the prompt window or press Enter to work with text alone.
+4. Name the piece and its exact details. Include the occasion or story if any.
+   Confirm adult story or product only, duration and framing. Press Enter to
+   accept a default. Leave the console open through independent review.
+
+TRY THESE BRIEFS
+Rose gold ring, round diamond, six prongs, pave shoulders and open gallery.
+Christmas, adult couple, same rose gold solitaire, a first Christmas at home.
+Diwali, gold jhumkas, no people, start with a diya on the shop counter.
+
+For best results describe the actual product each time. Nightfall does not
+assume "same" refers to a previous brief. State the design and spelling of
+any detail that must survive. English or Hinglish input, English directions.
+The timing and aspect choices in the menu take priority. For a specific plot,
+start with plot: and give the action in order. Use studio: for a plain shoot.
+
+RESULTS
+The output is a text prompt. Use your video tool separately. Each run has
+its own Results folder. Prompt.txt passed local checks. Needs-review.txt
+contains an unresolved draft and the reasons. Inspect the chosen prompt
+before rendering, especially gemstone count, movement and timing. Verify
+branding and add the destination manually on the publishing platform.
+Results include private briefs, inferred image details, idea lists, plans,
+drafts and reviews. Keep this folder private. Similarity checks use the last
+30 saved concept selections. They reduce repeats but cannot guarantee novelty.
+Move older run folders out of Results to remove them from this memory.
+Review may take several minutes on GPU and substantially longer on CPU.
+
+REQUIREMENTS AND RECOVERY
+Use a recent Windows x64 computer, 16 GB RAM or more recommended, curl.exe,
+Windows PowerShell and Microsoft Visual C++ x64 runtime. Allow 15 GB free.
+Setup places a private Python, NumPy, OpenCV, llama.cpp and Qwen3.5 model
+files in .nightfall. About 9-10 GB over the internet on a fresh computer.
+Downloads use python.org, files.pythonhosted.org, GitHub release assets and
+registry.ollama.ai. The app checks SHA-256 hashes before use. Matching local
+Ollama model files may be reused by path. Keep those files in place.
+Setup does not install GPU drivers or system prerequisites. If a prerequisite
+is absent, ask the PC owner or IT before any changes. No API key required.
+On suitable NVIDIA machines setup selects CUDA. Other machines use CPU.
+If GPU loading fails, close Nightfall and run INSTALL-CPU.cmd. Retry normal
+INSTALL.cmd later to return to GPU. Use a single instance at a time.
+On a missing model error, run the same installer again. For blocked networks,
+ask IT for access to the download sources. Keep the errors visible.
+For support check app/errors.log and app/engine.log locally before sharing.
+The localhost inference service is temporary. Never share the whole installed
+directory. Share only the original setup ZIP. No model weights, reference
+photos, saved outputs or experimental adapters are included in the ZIP.
+
