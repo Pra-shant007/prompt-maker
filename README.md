@@ -1,11 +1,30 @@
-# KISSA Studio 5.0 | Claude Desktop preview
+# KISSA Studio 5.1 | Windows x64
 
-Generate jewellery film prompts locally on Windows x64, with optional Claude review. This is a prompt writer. Video rendering is separate.
+**[Download KISSA Studio for Windows](https://github.com/Pra-shant007/prompt-maker/raw/refs/heads/main/Kissa-Studio-5.1-Windows.zip)**
 
-## Fresh setup
+Create jewellery film prompts locally, with optional image understanding and creative refinement in Claude Desktop. This preview writes prompts. It does not render video.
 
-1. Obtain approval for the software and custom extension on your PC. Allow 15 GB free, 16 GB RAM recommended, Windows PowerShell, curl.exe and Microsoft Visual C++ x64 runtime. Use a short private folder.
-2. Clone from PowerShell or download and extract the GitHub ZIP.
+## First run
+
+1. Extract the entire archive to a writable private location. Keep this folder in place. Double-click **INSTALL.cmd** in Kissa-Studio. If using Git, clone this repo and use INSTALL.cmd at the root instead.
+2. Setup downloads and verifies the runtime and public models on first use. The installer opens the extension if Windows has a handler, or selects it in Explorer. Approve the extension in Claude Desktop and select **the folder containing INSTALL.cmd, Nightfall4 and Nightfall41**. The extension runs code from that folder. Choose only a trusted installation.
+3. In Claude ask **Call kissa_status and show the available versions.** Expect 4.0 Stable and 4.1 Preview. For offline prompts without Claude, double-click START.cmd or Nightfall41/START.cmd.
+
+If needed, go to Claude Desktop Settings > Desktop app > Manage next to Extensions > Advanced settings > Install Extension and select Kissa5/Kissa-Studio-5.1.mcpb. Managed workspaces can block unsigned extensions. The MCP tools have been tested outside Claude. Actual Claude Desktop integration remains to be verified.
+
+## Requirements
+
+Windows x64, PowerShell, curl.exe, Microsoft Visual C++ x64 runtime, 15 GB free, 16 GB RAM recommended. Obtain approval before setup. First download is around 9-10 GB. Claude Desktop is separate. Run one prompt at a time. For NVIDIA loading errors run Nightfall4/INSTALL-CPU.cmd then retry INSTALL.cmd. Keep the PC awake.
+
+## Daily use
+
+Attach a product photo in Claude and ask "Use KISSA 4.1 for a 15-second Christmas couple advertisement. Review it and show the refined prompt." Claude passes a visual description to KISSA. For direct local vision copy a file using Kissa5/OPEN-REFERENCES.cmd and provide the filename instead. Claude can receive chat text, images and tool results.
+
+Approval saves a local training example by default. Say "approve without training" to opt out. Preference pairs require an explicit comparison. Approval and revocation regenerate the local training exports. Back up manually modified exports before upgrading. No automatic weight training. See the [usage and privacy guide](Kissa5/README.txt).
+
+## Upgrade and source
+
+For an existing 5.0 installation, update the Claude extension using Kissa5/Kissa-Studio-5.1.mcpb and select your existing installed folder. Avoid extracting over personal files. Model weights, prompt history and private datasets are excluded from Git. Legacy Nightfall folder names keep the existing engines compatible.
 
 ~~~powershell
 git clone https://github.com/Pra-shant007/prompt-maker.git
@@ -13,14 +32,4 @@ cd prompt-maker
 .\INSTALL.cmd
 ~~~
 
-3. Wait for setup to finish. First download is about 9-10 GB. Setup downloads verified public model files and a private runtime. Personal checkpoints, training data, images and prior user history are excluded. NVIDIA CUDA is selected when supported. If GPU loading fails, close the engine and use Nightfall4/INSTALL-CPU.cmd.
-4. Optional offline check: double-click START.cmd for 4.0 Stable or Nightfall41/START.cmd for 4.1 Preview. Quit before using Claude. The Nightfall names are intentional.
-5. In Claude Desktop open Settings > Desktop app > Manage next to Extensions > Advanced settings > Install Extension. Select **Kissa5/Kissa-Studio-5.0.mcpb**. Choose the **prompt-maker root folder** containing Nightfall4 and Nightfall41 as the trusted installation. The connector runs code from this folder. Keep it at the same path. Managed workspaces may block unsigned extensions.
-6. Open a new Claude chat and ask "Call kissa_status and show available versions." Expect 4.0 and 4.1. No separate terminal is needed for Claude.
-7. Open Kissa5/OPEN-REFERENCES.cmd and copy a product image there. In Claude ask "Use kissa_start with photo ring.webp, version 4.1, theme Christmas, adult cast, 15 seconds, 9:16. Poll kissa_result every 15 seconds until complete. Show the original verbatim and propose a separate revision." Use the exact filename and provide product details.
-
-Read the [full workflow, consent, privacy and rollback guide](Kissa5/README.txt). In this checkout the extension and reference shortcut are in Kissa5. Claude can receive chat content, product descriptions and generated text. Local exports do not retrain the weights. The MCP tools were tested locally outside Claude Desktop. Host integration remains to be verified.
-
-## Development
-
-After setup, rebuild the extension with Nightfall4\.nightfall\python\python.exe Kissa5\build.py. The connector uses the installed Python environment and Claude Desktop Node runtime. No npm install required.
+To rebuild the distribution from a clone after setup run Nightfall4\.nightfall\python\python.exe Kissa5\release.py.

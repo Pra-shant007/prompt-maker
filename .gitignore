@@ -30,10 +30,13 @@
 !/Nightfall41/app/models.py
 !/Nightfall41/app/routing.py
 !/Nightfall41/app/studio.py
-!/Kissa5/Kissa-Studio-5.0.mcpb
+!/Kissa5/Kissa-Studio-5.1.mcpb
 !/Kissa5/README.txt
 !/Kissa5/OPEN-REFERENCES.cmd
 !/Kissa5/manifest.json
 !/Kissa5/server/index.js
 !/Kissa5/server/kissa.py
 !/Kissa5/build.py
+!/Kissa-Studio-5.1-Windows.zip
+!/Kissa5/setup.ps1
+!/Kissa5/release.py

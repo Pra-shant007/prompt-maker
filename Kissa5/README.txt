@@ -1,6 +1,6 @@
-KISSA STUDIO 5.0   /   CLAUDE DESKTOP PREVIEW   /   WINDOWS x64
+KISSA STUDIO 5.1   /   CLAUDE DESKTOP PREVIEW   /   WINDOWS x64
 
-This is a private, unsigned extension. No separate Kissa interface is required.
+This is a unsigned custom extension. No separate Kissa interface is required.
 It uses the existing 4.0 Stable or 4.1 Preview writer, vision and reviewer. No weights are included.
 It has not been verified inside Claude Desktop. A managed account may block custom extensions.
 Obtain permission from the PC owner and your organization before setup.
@@ -9,47 +9,21 @@ The original Nightfall engine names remain in setup screens and local storage fo
 
 SETUP
 1. Already have Nightfall 4.0 or 4.1? Keep your existing Nightfall4 and Nightfall41 folders together.
-   You only need Kissa-Studio-5.0.mcpb. Never extract over an existing installation.
+   You only need Kissa-Studio-5.1.mcpb. Never extract over an existing installation.
    For a new machine extract the full ZIP to a short writable private folder.
-   With permission, run Nightfall4\INSTALL.cmd once. See Nightfall4\READ-ME.txt for
+   With permission, run the top-level INSTALL.cmd once. See Nightfall4\READ-ME.txt for
    prerequisites. Allow 15 GB free and a 9 to 10 GB model download.
 2. In Claude Desktop for Windows open Settings > Desktop app > Manage next to Extensions
    (older versions use Settings > Extensions). Open Advanced settings > Install Extension.
-   Select Kissa-Studio-5.0.mcpb and review permissions. Choose the trusted parent folder
+   Select Kissa5\Kissa-Studio-5.1.mcpb and review permissions. Choose the trusted parent folder
    containing Nightfall4 and Nightfall41. This will run Python and code from that folder.
    Never choose an untrusted folder. There is no need to edit Claude config files.
 3. Start a new chat. Ask "Use kissa_status and tell me which engines are available."
    Expect 4.0 and 4.1. If unavailable, check the selected folder, setup and Claude policy.
-4. Optional image analysis. Run OPEN-REFERENCES.cmd and copy a JPG, PNG or WebP under
-   20 MB there. Use only its exact filename. A Claude chat attachment is not automatically
-   accessible to the local model. Alternatively ask Claude to describe it in the brief.
-5. Use one generation at a time. Keep this PC awake and avoid running other local models.
-
-EXAMPLE
-Use Kissa 4.1 with photo ring.webp, theme Christmas, adult cast, 15 seconds, 9:16.
-Rose gold solitaire, six prongs, round brilliant diamond, pave shoulders and pierced gallery.
-Start the job, then poll kissa_result with wait_seconds 15 until ready.
-Show the original verbatim, including warnings. Review whether the couple's shared
-history is visible without dialogue. Write a separate improved prompt and submit it to
-kissa_review with a reason. Fix any checks. Ask me before saving a preference or pair.
-
-For stable product-only work ask for 4.0, cast product, empty theme. Use consistent theme
-and cast fields for memory. Request use_memory false to skip preferences. Past concepts
-can still influence novelty. Claude may pause tool calls. Ask "Check my latest Kissa
-job using kissa_history and kissa_result." Restart interrupted jobs manually.
-
-FEEDBACK
-Say "Approve the revision. Remember slower reactions for Christmas adult stories.
-Include this exact pair in my local training dataset." Only do so for work you can use.
-Approvals are chat instructions and tool arguments, not an independent consent dialog.
-Keep tool confirmations enabled for approve, forget and export. Check job and revision IDs.
-Approval replaces the last choice for one job. Up to three recent matching short notes
-are reused. Ask for kissa_memory to inspect and kissa_forget to revoke a choice.
-Ask to export consented training pairs with kissa_export. It replaces sft.jsonl and
-dpo.jsonl in Training. Export again after revocation. Review rights and quality manually.
-No scheduled retraining, weight changes or background Claude API requests occur.
-Claude supplies creative corrections in chat. Local revision checks are limited to
-timings, format, theme, selected product details and CTA. They cannot certify quality.
+4. Drop the product image directly in Claude chat. Say "Use KISSA to create a 15 second Christmas couple film from this photo. Show only the refined prompt." Claude inspects the image, passes a visual description to kissa_start and reviews the draft. The original pixels do not transfer to the local writer. For local vision use OPEN-REFERENCES.cmd instead.
+5. Approve the displayed version to save a local SFT training example, or say "approve without training". DPO requires an explicit comparison of both versions. Approving a revision replaces the prior selection for that job. Preferences remain opt-in. The assistant must call kissa_approve. Check kissa_status for training_examples. Keep confirmations on.
+6. Approval and revocation rebuild the local Training exports from the feedback database. Back up any manually edited exports first. Training is not automatically run. Ask for kissa_forget with the job ID to revoke. Local drafts and chat history remain separate.
+7. Claude may require additional tool confirmations. If interrupted, ask to resume polling the latest job. No separate cloud API runs in the background.
 
 PRIVACY AND ROLLBACK
 Data is stored as local files under %LOCALAPPDATA%\Nightfall5, including drafts, feedback,
