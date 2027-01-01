@@ -2,7 +2,7 @@ param([switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $engine=Join-Path $root 'Nightfall4'
-$bundle=Join-Path $PSScriptRoot 'Kissa-Studio-5.1.mcpb'
+$bundle=Join-Path $PSScriptRoot 'Kissa-Studio-5.2.mcpb'
 foreach($file in @($bundle,"$engine\app\bootstrap.ps1","$engine\app\studio.py","$root\Nightfall41\app\studio.py")){
  if(!(Test-Path -LiteralPath $file -PathType Leaf)){throw "Missing $file. Extract the complete KISSA ZIP."}
 }
